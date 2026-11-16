@@ -70,17 +70,9 @@
   .mockup-placeholder {
     width: 100%;
     max-width: 540px;
-    min-height: 320px;
-    border: 2px dashed rgba(255,255,255,0.3);
-    border-radius: 16px;
     margin: 0 auto 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(255,255,255,0.4);
-    font-size: 14px;
-    font-weight: 500;
   }
+  .mockup-placeholder img { width: 100%; display: block; }
   .badge-row {
     display: flex;
     gap: 12px;
@@ -831,7 +823,7 @@
     <div class="bonus-grid">
       <div class="bonus-card">
         <span class="bonus-pill">🎁 BÔNUS #1</span>
-        <div class="bonus-card-mockup">[ Imagem do bônus 1 ]</div>
+        <div class="bonus-card-mockup"><img src="bonus_01.webp" alt="Bônus 1 - Guia de Controle Financeiro" style="width:100%;height:100%;object-fit:contain;"></div>
         <h4>Guia de Controle Financeiro</h4>
         <ul>
           <li>Organize as finanças da empresa com uma rotina simples de acompanhamento</li>
@@ -843,7 +835,7 @@
       </div>
       <div class="bonus-card">
         <span class="bonus-pill">🎁 BÔNUS #2</span>
-        <div class="bonus-card-mockup">[ Imagem do bônus 2 ]</div>
+        <div class="bonus-card-mockup"><img src="bonus_02.webp" alt="Bônus 2 - Planilha PF x PJ" style="width:100%;height:100%;object-fit:contain;"></div>
         <h4>Planilha PF x PJ</h4>
         <ul>
           <li>Separe o dinheiro pessoal do dinheiro da empresa de forma prática</li>
@@ -855,7 +847,7 @@
       </div>
       <div class="bonus-card">
         <span class="bonus-pill">🎁 BÔNUS #3</span>
-        <div class="bonus-card-mockup">[ Imagem do bônus 3 ]</div>
+        <div class="bonus-card-mockup"><img src="bonus_03.webp" alt="Bônus 3 - Mapa do Ciclo Operacional" style="width:100%;height:100%;object-fit:contain;"></div>
         <h4>Mapa do Ciclo Operacional</h4>
         <ul>
           <li>Entenda o caminho que o dinheiro percorre dentro da empresa</li>
@@ -867,7 +859,7 @@
       </div>
       <div class="bonus-card">
         <span class="bonus-pill">🎁 BÔNUS #4</span>
-        <div class="bonus-card-mockup">[ Imagem do bônus 4 ]</div>
+        <div class="bonus-card-mockup"><img src="bonus_04.webp" alt="Bônus 4 - Checklist Alavancas de Crescimento" style="width:100%;height:100%;object-fit:contain;"></div>
         <h4>Checklist Alavancas de Crescimento</h4>
         <ul>
           <li>Identifique oportunidades de reduzir desperdícios e melhorar a eficiência financeira</li>
@@ -890,6 +882,7 @@
     <!-- Plano Básico -->
     <div class="pricing-card">
       <h3>🔥 Plano Básico</h3>
+      <img src="mockup_hero.webp" alt="Plano Básico" style="width:100%;max-width:220px;display:block;margin:8px auto 12px;">
       <p class="plan-desc">Planilha de Controle Financeiro Empresarial (Sem Bônus)</p>
       <hr class="pricing-divider">
       <ul class="pricing-items">
@@ -910,6 +903,7 @@
     <div class="pricing-card featured">
       <div class="most-sold-badge">⭐ Mais Vendido</div>
       <h3>Plano Completo</h3>
+      <img src="mockup_completo.webp" alt="Plano Completo" style="width:100%;max-width:220px;display:block;margin:8px auto 12px;">
       <p class="plan-desc">✓ Todos os bônus inclusos</p>
       <hr class="pricing-divider">
       <ul class="pricing-items">
