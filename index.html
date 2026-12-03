@@ -4,6 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Planilha de Controle Financeiro Empresarial</title>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1413086240820291');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1413086240820291&ev=PageView&noscript=1"/></noscript>
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B6PMBBVWDD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-B6PMBBVWDD');
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -653,8 +676,8 @@
 
 <!-- HERO -->
 <section class="hero">
-  <h1>PLANILHA DE CONTROLE FINANCEIRO EMPRESARIAL</h1>
-  <h2>DESCUBRA PARA ONDE VAI O DINHEIRO DA SUA EMPRESA EM APENAS 30 MINUTOS</h2>
+  <h1>DESCUBRA PARA ONDE VAI O DINHEIRO DA SUA EMPRESA EM APENAS 30 MINUTOS</h1>
+  <h2>Ferramentas prontas para copiar e colar, com o passo a passo para entender os indicadores do seu negócio</h2>
 
   <div class="mockup-placeholder"><img src="mockup_hero.webp" alt="Planilha de Controle Financeiro" style="width:100%;max-width:540px;border-radius:12px;"></div>
 
@@ -686,7 +709,7 @@
 
 <!-- CAROUSEL -->
 <section class="carousel-section">
-  <h3>DONOS DE PEQUENOS NEGÓCIOS, EMPREENDEDORES E PRESTADORES DE SERVIÇOS</h3>
+  <h3>DONOS DE NEGÓCIOS, EMPREENDEDORES E PRESTADORES DE SERVIÇOS</h3>
   <p class="carousel-subtitle">QUE PRECISAM CONTROLAR O DINHEIRO DA EMPRESA E DESCOBRIR QUANTO REALMENTE SOBRA<br><br>Essa planilha ajuda você a visualizar suas entradas, identificar os principais gastos e entender o que está acontecendo com o dinheiro do seu negócio.</p>
   <div class="carousel-wrapper">
     <div class="carousel-track" id="carouselTrack">
@@ -895,7 +918,7 @@
         <p class="price-main">R$ <strong>17,90</strong></p>
         <p class="price-installment">ou 4x de R$ 4,47 no cartão</p>
       </div>
-      <a href="#" class="btn-green">QUERO APROVEITAR</a>
+      <a href="https://payfast.greenn.com.br/204962/offer/ZulTrH" class="btn-green btn-checkout" data-value="17.90">QUERO APROVEITAR</a>
       <p class="pricing-warning">⚠️ Atenção: Temos uma oferta ainda melhor com os 4 bônus! Veja ao lado.</p>
     </div>
 
@@ -920,7 +943,7 @@
         <p class="price-main">R$ <strong>27,90</strong></p>
         <p class="price-installment">ou 4x de R$ 6,97 no cartão</p>
       </div>
-      <a href="#" class="btn-green">QUERO O PLANO COMPLETO COM BÔNUS!</a>
+      <a href="https://payfast.greenn.com.br/204962/offer/h0dl6V" class="btn-green btn-checkout" data-value="27.90">QUERO O PLANO COMPLETO COM BÔNUS!</a>
       <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:10px;">🔥 Aproveite agora: Acesso vitalício e envio imediato!</p>
     </div>
   </div>
@@ -1102,6 +1125,34 @@
     track.addEventListener('mouseleave', startTimer);
     window.addEventListener('resize', function() { buildDots(); goTo(0); });
   })();
+
+  // Botões de compra — Meta + GA4
+  document.querySelectorAll('.btn-checkout').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var value = parseFloat(this.dataset.value);
+      var plan  = value === 17.90 ? 'Plano Básico' : 'Plano Completo';
+
+      if (typeof fbq !== 'undefined') {
+        fbq('track', 'InitiateCheckout', { currency: 'BRL', value: value });
+      }
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'begin_checkout', {
+          currency: 'BRL',
+          value: value,
+          items: [{ item_name: plan, price: value, quantity: 1 }]
+        });
+      }
+    });
+  });
+
+  // CTAs de scroll para o pricing — GA4
+  document.querySelectorAll('a[href="#pricing"]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'cta_click', { button_text: this.textContent.trim() });
+      }
+    });
+  });
 </script>
 </body>
 </html>

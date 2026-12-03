@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido confirmado — Planilha de Controle Financeiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1413086240820291');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1413086240820291&ev=PageView&noscript=1"/></noscript>
+
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:#dde8f7;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .card{
+    background:#fff;
+    border-radius:20px;
+    padding:56px 48px;
+    max-width:480px;
+    width:100%;
+    text-align:center;
+    box-shadow:0 4px 40px rgba(13,33,55,.08);
+  }
+  .icon{font-size:52px;margin-bottom:20px}
+  h1{
+    font-size:26px;
+    font-weight:800;
+    color:#0d2137;
+    margin-bottom:14px;
+    line-height:1.25;
+  }
+  p{
+    font-size:16px;
+    color:#4b6080;
+    line-height:1.65;
+  }
+  @media(max-width:480px){
+    .card{padding:40px 24px}
+    h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="icon">🎉</div>
+  <h1>Parabéns pela sua compra!</h1>
+  <p>Em breve você receberá o acesso à sua planilha no e-mail cadastrado. Pode levar alguns minutos.</p>
+</div>
+
+<script>
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var value  = params.get('v') || '0';
+  var email  = params.get('email') || '';
+  var event_id = 'purchase_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+
+  function getCookie(n) {
+    var m = document.cookie.match(new RegExp('(^| )' + n + '=([^;]+)'));
+    return m ? m[2] : null;
+  }
+  var fbp = getCookie('_fbp');
+  var fbc = getCookie('_fbc') || (params.get('fbclid') ? 'fb.1.' + Date.now() + '.' + params.get('fbclid') : null);
+
+  if (typeof fbq !== 'undefined' && parseFloat(value) > 0) {
+    fbq('track', 'Purchase', { currency: 'BRL', value: parseFloat(value) }, { eventID: event_id });
+  }
+
+  if (parseFloat(value) > 0) {
+    var payload = { value: parseFloat(value), currency: 'BRL', event_id: event_id, event_source_url: window.location.href };
+    if (email) payload.email = email;
+    if (fbp)   payload.fbp  = fbp;
+    if (fbc)   payload.fbc  = fbc;
+    fetch('/api/purchase', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
